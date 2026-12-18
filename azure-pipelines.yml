@@ -89,7 +89,7 @@ stages:
                   --wait
                 
                 echo "Waiting for rollout..."
-                kubectl rollout status deployment/$(helmReleaseName)
+                kubectl rollout status deployment -l app.kubernetes.io/instance=$(helmReleaseName)
 
 # ============================
 # DEPLOY STAGE: STAGE
@@ -135,7 +135,7 @@ stages:
                   --wait
                 
                 echo "Waiting for rollout..."
-                kubectl rollout status deployment/$(helmReleaseName)
+                kubectl rollout status deployment -l app.kubernetes.io/instance=$(helmReleaseName)
 
 # ============================
 # DEPLOY STAGE: PRODUCTION
@@ -181,4 +181,4 @@ stages:
                   --wait
                 
                 echo "Waiting for rollout..."
-                kubectl rollout status deployment/$(helmReleaseName)
+                kubectl rollout status deployment -l app.kubernetes.io/instance=$(helmReleaseName)
