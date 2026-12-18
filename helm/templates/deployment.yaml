@@ -36,7 +36,9 @@ spec:
         - maxSkew: {{ .Values.topologySpreadConstraints.maxSkew }}
           topologyKey: {{ .Values.topologySpreadConstraints.topologyKey }}
           whenUnsatisfiable: {{ .Values.topologySpreadConstraints.whenUnsatisfiable }}
+          {{- if and .Values.topologySpreadConstraints.minDomains (eq .Values.topologySpreadConstraints.whenUnsatisfiable "DoNotSchedule") }}
           minDomains: {{ .Values.topologySpreadConstraints.minDomains }}
+          {{- end }}
           labelSelector:
             matchLabels:
               {{- include "myapp.selectorLabels" . | nindent 14 }}
